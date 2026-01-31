@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../services/supabase';
-import { UserPlus, Shield, Loader2, Trash2, CheckCircle2, AlertCircle, Eye, EyeOff, Lock, UserCircle } from 'lucide-react';
+import { UserPlus, Shield, Loader2, Trash2, CheckCircle2, AlertCircle, Eye, EyeOff, Lock, UserCircle, Mail } from 'lucide-react';
 
 interface UserProfile {
     id: string;

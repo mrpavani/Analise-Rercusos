@@ -514,7 +514,7 @@ const App: React.FC = () => {
               <h2 className="text-sm font-bold text-slate-800 tracking-tight">
                 {activeTab === 'users' ? 'Gestão de Acessos' :
                   activeTab === 'profile' ? 'Configurações de Perfil' :
-                    currentProject.name}
+                    currentProject?.name || 'Carregando...'}
               </h2>
               <div className="flex items-center gap-2">
                 {currentProject?.id === DRAFT_PROJECT_ID ? (
