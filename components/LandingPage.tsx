@@ -52,7 +52,7 @@ export const LandingPage: React.FC<Props> = ({ onAdminClick }) => {
                                 <Zap size={14} className="fill-blue-600" /> A nova era da precificação
                             </div>
 
-                            <h1 className="text-5xl md:text-7xl font-black text-slate-900 tracking-tighter leading-[0.95] animate-slide-up">
+                            <h1 className="text-4xl md:text-7xl font-black text-slate-900 tracking-tighter leading-[0.95] animate-slide-up">
                                 Domine seus <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">Custos & Margens</span> com Inteligência
                             </h1>
 
@@ -81,14 +81,14 @@ export const LandingPage: React.FC<Props> = ({ onAdminClick }) => {
                             <div className="absolute -inset-4 bg-gradient-to-br from-blue-500/20 to-indigo-500/20 rounded-[4rem] blur-3xl opacity-50 transition-opacity group-hover:opacity-70"></div>
                             <div className="relative bg-white p-2 rounded-[3.5rem] shadow-2xl border border-slate-100 overflow-hidden">
                                 <img
-                                    src="./assets/hero_main.png"
+                                    src="/assets/hero_main.png"
                                     alt="SimuPrice Analytics Hub"
                                     className="w-full h-auto rounded-[3rem] object-cover"
                                 />
                             </div>
 
                             {/* Floating Micro-Cards */}
-                            <div className="absolute -top-10 -right-6 md:-right-12 bg-white/90 backdrop-blur-md p-6 rounded-3xl shadow-2xl border border-slate-100 flex items-center gap-4 animate-bounce-slow">
+                            <div className="absolute -top-10 right-0 md:-right-12 bg-white/90 backdrop-blur-md p-6 rounded-3xl shadow-2xl border border-slate-100 flex items-center gap-4 animate-bounce-slow max-w-[80%] sm:max-w-none">
                                 <div className="w-12 h-12 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-600 shadow-inner">
                                     <BarChart3 size={24} />
                                 </div>
@@ -98,7 +98,7 @@ export const LandingPage: React.FC<Props> = ({ onAdminClick }) => {
                                 </div>
                             </div>
 
-                            <div className="absolute -bottom-6 -left-6 md:-left-12 bg-white/90 backdrop-blur-md p-6 rounded-3xl shadow-2xl border border-slate-100 flex items-center gap-4 animate-bounce-delayed">
+                            <div className="absolute -bottom-6 left-0 md:-left-12 bg-white/90 backdrop-blur-md p-6 rounded-3xl shadow-2xl border border-slate-100 flex items-center gap-4 animate-bounce-delayed max-w-[80%] sm:max-w-none">
                                 <div className="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 shadow-inner">
                                     <Users size={24} />
                                 </div>
@@ -127,7 +127,7 @@ export const LandingPage: React.FC<Props> = ({ onAdminClick }) => {
                         <div className="group bg-white p-10 rounded-[2.5rem] shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:shadow-blue-500/10 transition-all border border-slate-100 flex flex-col items-center text-center">
                             <div className="mb-8 relative">
                                 <div className="absolute -inset-4 bg-blue-100 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                                <img src="./assets/feature_squad.png" alt="Montagem de Squad" className="w-40 h-40 relative group-hover:scale-110 transition-transform" />
+                                <img src="/assets/feature_squad.png" alt="Montagem de Squad" className="w-40 h-40 relative group-hover:scale-110 transition-transform" />
                             </div>
                             <h3 className="text-2xl font-black text-slate-900 mb-4">Montagem de Squad</h3>
                             <p className="text-slate-500 font-medium leading-relaxed">
@@ -139,7 +139,7 @@ export const LandingPage: React.FC<Props> = ({ onAdminClick }) => {
                         <div className="group bg-slate-900 p-10 rounded-[2.5rem] shadow-2xl shadow-slate-900/20 hover:scale-[1.02] transition-all flex flex-col items-center text-center">
                             <div className="mb-8 relative">
                                 <div className="absolute -inset-4 bg-blue-500/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                                <img src="./assets/feature_chart.png" alt="Finance Analytics" className="w-40 h-40 relative group-hover:scale-110 transition-transform" />
+                                <img src="/assets/feature_chart.png" alt="Finance Analytics" className="w-40 h-40 relative group-hover:scale-110 transition-transform" />
                             </div>
                             <h3 className="text-2xl font-black text-white mb-4">Análise Financeira</h3>
                             <p className="text-slate-400 font-medium leading-relaxed">
