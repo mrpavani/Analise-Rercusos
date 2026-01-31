@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador de Preços de Squad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary-blue: #2563eb; /* blue-600 */
+      }
+
+      body { 
+        font-family: 'Inter', sans-serif; 
+        background-color: #f8fafc; 
+        color: #1e293b;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Premium Selection Style */
+      ::selection {
+        background-color: #bfdbfe;
+        color: #1e3a8a;
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #f1f5f9; }
+      ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+      /* Global Input Styling */
+      /* Enforcing White Background, Black Text, Subtle Border */
+      input:not([type="range"]), select, textarea {
+        font-family: 'Inter', sans-serif;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #cbd5e1 !important; /* slate-300, roughly #ccc */
+        border-radius: 0.5rem; /* rounded-lg */
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      /* Hover State */
+      input:not([type="range"]):hover, select:hover, textarea:hover {
+        border-color: #94a3b8 !important; /* slightly darker on hover */
+      }
+
+      /* Focus State - 2px Blue Outline */
+      input:not([type="range"]):focus, select:focus, textarea:focus {
+        outline: 2px solid var(--primary-blue) !important;
+        outline-offset: 1px;
+        border-color: #475569 !important; /* slate-600 */
+        box-shadow: none !important; /* override tailwind default rings */
+      }
+
+      /* Clean up Number Inputs */
+      input[type=number]::-webkit-inner-spin-button, 
+      input[type=number]::-webkit-outer-spin-button { 
+        -webkit-appearance: none; 
+        margin: 0; 
+      }
+      input[type=number] {
+        -moz-appearance: textfield;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "recharts": "https://esm.sh/recharts@^3.7.0",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
