@@ -29,55 +29,58 @@ export const SaveProjectModal: React.FC<SaveProjectModalProps> = ({ isOpen, onCl
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-in fade-in duration-300">
             <div
-                className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+                className="absolute inset-0 bg-slate-900/40 backdrop-blur-md transition-all"
                 onClick={onClose}
             />
 
-            <div className="relative bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 animate-in zoom-in-95 duration-200">
+            <div className="relative bg-white rounded-3xl shadow-premium max-w-md w-full p-10 animate-in zoom-in-95 duration-300 border border-white/20">
                 <button
                     onClick={onClose}
-                    className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-all"
+                    className="absolute top-6 right-6 p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-50 rounded-xl transition-all"
                 >
-                    <X size={20} />
+                    <X size={20} strokeWidth={1.5} />
                 </button>
 
-                <h3 className="text-xl font-bold text-slate-900 mb-2">
-                    Salvar Projeto
-                </h3>
-                <p className="text-slate-600 mb-6 text-sm">
-                    Dê um nome ao seu projeto para salvá-lo e acessá-lo posteriormente.
+                <div className="flex items-center gap-3 mb-2">
+                    <div className="w-1.5 h-6 bg-[#FF4500] rounded-full"></div>
+                    <h3 className="text-xl font-bold text-slate-900 tracking-tight">
+                        Salvar Projeto
+                    </h3>
+                </div>
+                <p className="text-slate-500 mb-8 text-sm font-medium leading-relaxed">
+                    Personalize o nome do seu projeto para organizá-lo em sua biblioteca e acessá-lo futuramente.
                 </p>
 
-                <form onSubmit={handleSubmit} className="space-y-4">
-                    <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1">
+                <form onSubmit={handleSubmit} className="space-y-6">
+                    <div className="space-y-2">
+                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">
                             Nome do Projeto
                         </label>
                         <input
                             type="text"
                             value={name}
                             onChange={(e) => setName(e.target.value)}
-                            placeholder="Ex: Squad Financeiro Q1"
-                            className="w-full px-4 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
+                            placeholder="Ex: Squad de Desenvolvimento Q3"
+                            className="w-full px-4 py-3.5 border border-slate-200 rounded-xl focus:border-[#FF4500] focus:ring-1 focus:ring-[#FF4500]/20 outline-none transition-all placeholder:text-slate-300 font-medium"
                             autoFocus
                             required
                         />
                     </div>
 
-                    <div className="flex gap-3 pt-2">
+                    <div className="flex gap-4 pt-4">
                         <button
                             type="button"
                             onClick={onClose}
-                            className="flex-1 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition-all active:scale-95 text-sm"
+                            className="flex-1 px-4 py-3.5 bg-slate-50 hover:bg-slate-100 text-slate-500 font-bold rounded-xl transition-all active:scale-[0.98] text-sm uppercase tracking-wider border border-slate-100"
                         >
                             Cancelar
                         </button>
                         <button
                             type="submit"
                             disabled={loading || !name.trim()}
-                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-all shadow-lg active:scale-95 text-sm"
+                            className="btn-premium flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl shadow-premium"
                         >
                             {loading ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                             Salvar

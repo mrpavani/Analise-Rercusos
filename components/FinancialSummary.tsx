@@ -31,222 +31,205 @@ export const FinancialSummaryPanel: React.FC<Props> = ({ summary, squad, config 
   const isOverBudget = summary.grossCost > reverseResults.maxResourceCost;
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden">
+    <div className="bg-white rounded-3xl shadow-premium border border-slate-100 overflow-hidden animate-fluid-reveal">
 
       {/* Header */}
-      <div className="p-6 pb-4 flex justify-between items-center">
+      <div className="p-8 pb-4 flex justify-between items-center">
         <div>
-          <h2 className="font-bold text-slate-800 text-lg tracking-tight">Resumo Financeiro</h2>
-          <p className="text-[10px] text-slate-400 uppercase font-bold tracking-widest mt-0.5">Visão Geral do Squad</p>
+          <h2 className="font-bold text-slate-900 text-xl tracking-tight">Resumo Financeiro</h2>
+          <p className="text-[10px] text-slate-400 uppercase font-bold tracking-widest mt-1">Visão Geral do Squad</p>
         </div>
-        <div className="bg-blue-50 text-blue-600 px-3 py-1.5 rounded-xl text-xs font-bold ring-1 ring-blue-100">
+        <div className="bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-bold shadow-soft">
           {squad.length} {squad.length === 1 ? 'Recurso' : 'Recursos'}
         </div>
       </div>
 
-      <div className="flex border-b border-slate-200">
+      <div className="flex px-4 mx-4 mt-2 bg-slate-50/50 rounded-xl p-1 border border-slate-100/50">
         <button
           onClick={() => setActiveTab('forward')}
-          className={`flex-1 py-3 text-sm font-semibold transition-colors relative ${activeTab === 'forward'
-            ? 'text-blue-600 bg-blue-50/50'
-            : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'
+          className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-all ${activeTab === 'forward'
+            ? 'text-slate-900 bg-white shadow-soft'
+            : 'text-slate-400 hover:text-slate-600'
             }`}
         >
           Cotação
-          {activeTab === 'forward' && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600"></div>}
         </button>
         <button
           onClick={() => setActiveTab('reverse')}
-          className={`flex-1 py-3 text-sm font-semibold transition-colors relative ${activeTab === 'reverse'
-            ? 'text-purple-600 bg-purple-50/50'
-            : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'
+          className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-all ${activeTab === 'reverse'
+            ? 'text-slate-900 bg-white shadow-soft'
+            : 'text-slate-400 hover:text-slate-600'
             }`}
         >
-          Análise de Budget
-          {activeTab === 'reverse' && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-purple-600"></div>}
+          Budget
         </button>
       </div>
 
-      <div className="p-6 space-y-6">
+      <div className="p-8 space-y-6">
 
         {activeTab === 'forward' && (
-          <div className="space-y-5 animate-in fade-in slide-in-from-bottom-2 duration-300">
-            <div className="space-y-3">
-              <div className="flex justify-between text-sm group">
-                <span className="text-slate-500 group-hover:text-slate-700 transition-colors">Custo Direto (Recursos)</span>
-                <span className="font-medium text-slate-900">{formatCurrency(summary.grossCost)}</span>
+          <div className="space-y-6">
+            <div className="space-y-4">
+              <div className="flex justify-between items-center text-sm font-medium">
+                <span className="text-slate-500">Custo Direto</span>
+                <span className="text-slate-900">{formatCurrency(summary.grossCost)}</span>
               </div>
-              <div className="flex justify-between text-sm group">
-                <span className="flex items-center gap-1 text-slate-500 group-hover:text-slate-700 transition-colors">
-                  Overhead ({config.adminOverhead}%)
-                </span>
-                <span className="font-medium text-slate-900">{formatCurrency(summary.adminCost)}</span>
+              <div className="flex justify-between items-center text-sm font-medium">
+                <span className="text-slate-500">Overhead ({config.adminOverhead}%)</span>
+                <span className="text-slate-900">{formatCurrency(summary.adminCost)}</span>
               </div>
-              <div className="pt-3 border-t border-dashed border-slate-200 flex justify-between text-sm font-semibold text-slate-700">
-                <span>Base de Custo Total</span>
+              <div className="pt-4 border-t border-dashed border-slate-200 flex justify-between items-center text-sm font-bold text-slate-900">
+                <span>Total Base</span>
                 <span>{formatCurrency(summary.totalCost)}</span>
               </div>
             </div>
 
-            <div className="bg-slate-50 p-4 rounded-lg space-y-3 border border-slate-100">
-              <div className="flex justify-between text-sm">
-                <span className="text-slate-600">Impostos ({config.taxRate}%)</span>
-                <span className="font-medium text-slate-800">{formatCurrency(summary.taxAmount)}</span>
+            <div className="bg-emerald-50/50 p-5 rounded-2xl space-y-3 border border-emerald-100/50">
+              <div className="flex justify-between items-center text-sm font-medium">
+                <span className="text-emerald-600/80">Impostos ({config.taxRate}%)</span>
+                <span className="text-emerald-700">{formatCurrency(summary.taxAmount)}</span>
               </div>
-              <div className="flex justify-between text-sm">
-                <span className="text-emerald-700 font-medium">Lucro Líquido ({config.targetMargin}%)</span>
-                <span className="font-bold text-emerald-700">{formatCurrency(summary.profitAmount)}</span>
+              <div className="flex justify-between items-center text-sm font-bold">
+                <span className="text-emerald-700">Lucro Líquido ({config.targetMargin}%)</span>
+                <span className="text-emerald-600">{formatCurrency(summary.profitAmount)}</span>
               </div>
             </div>
 
-            <div className="pt-5 border-t border-slate-200">
-              <div className="flex justify-between items-end mb-1">
-                <p className="text-[11px] text-slate-400 uppercase font-bold tracking-widest">Preço Final Mensal</p>
+            <div className="pt-6 border-t border-slate-100">
+              <div className="flex justify-between items-center mb-2">
+                <p className="text-[10px] text-slate-400 uppercase font-bold tracking-widest leading-none">Preço Final Mensal</p>
                 <button
                   onClick={() => setShowExplainer(!showExplainer)}
-                  className="text-blue-500 hover:text-blue-700 text-xs flex items-center gap-1 font-medium transition-colors"
+                  className="text-[#FF4500] hover:text-slate-900 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors"
                 >
-                  <Info size={14} /> Entenda o cálculo
+                  {showExplainer ? <X size={12} /> : <Info size={12} />}
+                  Detalhes
                 </button>
               </div>
-              <div className="text-4xl font-extrabold text-blue-600 tracking-tight">
+              <div className="text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
                 {formatCurrency(summary.finalPrice)}
               </div>
 
-              {/* Calculation Explainer */}
+              {/* Calculation Explainer - Modern Slate Style */}
               {showExplainer && (
-                <div className="mt-4 bg-blue-50 rounded-xl p-4 border border-blue-100 animate-in zoom-in-95 duration-200 relative">
-                  <button
-                    onClick={() => setShowExplainer(false)}
-                    className="absolute top-2 right-2 text-blue-300 hover:text-blue-500"
-                  >
-                    <X size={14} />
-                  </button>
-                  <h4 className="text-xs font-bold text-blue-800 uppercase mb-3">Memória de Cálculo (Cost Plus)</h4>
-                  <div className="space-y-2 text-xs font-mono text-blue-900">
-                    <div className="flex justify-between opacity-80">
-                      <span>Custo Total:</span>
-                      <span>{Math.round(summary.totalCost)}</span>
+                <div className="mt-4 bg-slate-900 rounded-2xl p-6 text-slate-200 animate-fluid-reveal shadow-premium">
+                  <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-6 border-b border-slate-800 pb-3">Memória de Cálculo (Cost Plus)</h4>
+                  <div className="space-y-4 text-xs">
+                    <div className="flex justify-between items-center">
+                      <span className="text-slate-400">Total Custos</span>
+                      <span className="font-bold">{formatCurrency(summary.totalCost)}</span>
                     </div>
-                    <div className="flex justify-between items-center text-[10px] text-blue-400/80 -mt-1 mb-1 pl-2 border-l-2 border-blue-200">
-                      <span>(Salários + Overhead)</span>
+                    <div className="flex justify-between items-center">
+                      <span className="text-slate-400">+ Impostos ({config.taxRate}%)</span>
+                      <span className="text-[#FF4500] font-bold">{formatCurrency(summary.taxAmount)}</span>
                     </div>
-
-                    <div className="flex justify-between opacity-80 text-emerald-700">
-                      <span>+ Impostos ({config.taxRate}%):</span>
-                      <span>{Math.round(summary.taxAmount)}</span>
+                    <div className="h-px bg-slate-800 my-2" />
+                    <div className="flex justify-between items-center">
+                      <span className="text-slate-400">+ Margem ({config.targetMargin}%)</span>
+                      <span className="text-emerald-400 font-bold">{formatCurrency(summary.profitAmount)}</span>
                     </div>
-                    <div className="flex justify-between items-center text-[10px] text-blue-400/80 -mt-1 mb-1 pl-2 border-l-2 border-blue-200">
-                      <span>Incide sobre Custo Direto + Overhead</span>
-                    </div>
-
-                    <div className="w-full h-px bg-blue-200" />
-
-                    <div className="flex justify-between opacity-80">
-                      <span>Subtotal:</span>
-                      <span>{Math.round(summary.totalCost + summary.taxAmount)}</span>
-                    </div>
-
-                    <div className="flex justify-between opacity-80 text-purple-700">
-                      <span>+ Margem ({config.targetMargin}%):</span>
-                      <span>{Math.round(summary.profitAmount)}</span>
-                    </div>
-                    <div className="flex justify-between items-center text-[10px] text-blue-400/80 -mt-1 mb-1 pl-2 border-l-2 border-blue-200">
-                      <span>Incide sobre (Custo + Impostos)</span>
-                    </div>
-
-                    <div className="w-full h-px bg-blue-200" />
-
-                    <div className="flex justify-between font-bold">
-                      <span>Resultado:</span>
-                      <span>{Math.round(summary.finalPrice)}</span>
+                    <div className="h-px bg-slate-800 my-2" />
+                    <div className="flex justify-between items-center text-sm">
+                      <span className="text-white font-bold">Total Faturável</span>
+                      <span className="text-white font-extrabold">{formatCurrency(summary.finalPrice)}</span>
                     </div>
                   </div>
                 </div>
               )}
 
-              <p className="text-xs text-slate-400 mt-2 font-medium">
-                ~ {Math.round(summary.totalMonthlyHours)} horas/mês
+              <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-4">
+                Capacidade: {Math.round(summary.totalMonthlyHours)}h / mês
               </p>
             </div>
           </div>
         )}
 
         {activeTab === 'reverse' && (
-          <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
-            <div>
-              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">
-                Budget Mensal do Cliente
+          <div className="space-y-8 animate-fluid-reveal">
+            <div className="space-y-3">
+              <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                Budget Mensal Target
               </label>
-              <div className="relative group">
-                <NumericInput
-                  value={targetBudget}
-                  onChange={(val) => setTargetBudget(val)}
-                  className="w-full text-base font-bold bg-white"
-                  prefix="R$"
-                />
-              </div>
+              <NumericInput
+                value={targetBudget}
+                onChange={(val) => setTargetBudget(val)}
+                className="w-full text-xl font-bold bg-white border-2 border-slate-100 rounded-xl p-4 focus:border-[#FF4500] focus:ring-1 focus:ring-[#FF4500]/20 transition-all outline-none"
+                prefix="R$"
+              />
             </div>
 
-            <div className="bg-purple-50 p-5 rounded-lg border border-purple-100 relative overflow-hidden">
-              <div className="absolute top-0 right-0 -mt-2 -mr-2 w-16 h-16 bg-purple-200 rounded-full blur-2xl opacity-50"></div>
-              <div className="flex items-center gap-2 mb-2 text-purple-900 font-semibold relative z-10">
-                <Target size={18} /> Teto para Recursos
+            <div className="bg-[#FF4500]/5 p-6 rounded-3xl border border-[#FF4500]/10 relative overflow-hidden group">
+              <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-[#FF4500]/10 rounded-full blur-3xl group-hover:bg-[#FF4500]/20 transition-all duration-700"></div>
+              <div className="flex items-center gap-2 mb-3 text-[#FF4500] font-bold uppercase text-[10px] tracking-widest relative z-10">
+                <Target size={14} className="fill-[#FF4500]/20" /> Teto para Recursos
               </div>
-              <div className="text-3xl font-bold text-purple-700 relative z-10 tracking-tight">
+              <div className="text-3xl font-extrabold text-slate-900 relative z-10 tracking-tight">
                 {formatCurrency(reverseResults.maxResourceCost)}
               </div>
-              <p className="text-xs text-purple-600 mt-2 relative z-10 leading-relaxed">
-                Valor máximo para salários mantendo margem de {config.targetMargin}%.
+              <p className="text-xs text-slate-500 mt-4 relative z-10 leading-relaxed font-medium">
+                Valor máximo disponível para salários mantendo sua margem target de <span className="text-[#FF4500] font-bold">{config.targetMargin}%</span>.
               </p>
             </div>
 
-            <div className="space-y-3">
-              <div className="flex justify-between text-sm mb-1">
-                <span className="font-medium text-slate-600">Uso do Budget</span>
-                <span className={`font-bold ${isOverBudget ? 'text-red-600' : 'text-emerald-600'}`}>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center">
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">Consumo do Budget</span>
+                <span className={`text-sm font-bold ${isOverBudget ? 'text-red-500' : 'text-emerald-500'}`}>
                   {budgetUtilization.toFixed(1)}%
                 </span>
               </div>
-              <div className="w-full bg-slate-200 rounded-full h-3">
+              <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
                 <div
-                  className={`h-3 rounded-full transition-all duration-500 ${isOverBudget ? 'bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.5)]' : 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.3)]'}`}
+                  className={`h-full rounded-full transition-all duration-1000 ease-out ${isOverBudget ? 'bg-red-500 shadow-lg shadow-red-200' : 'bg-[#FF4500] shadow-lg shadow-orange-200'}`}
                   style={{ width: `${Math.min(budgetUtilization, 100)}%` }}
                 ></div>
               </div>
               {isOverBudget && (
-                <p className="text-xs text-red-500 mt-1 font-semibold flex items-center gap-1">
-                  O custo atual excede o teto permitido!
-                </p>
+                <div className="flex items-center gap-2 text-[10px] text-red-500 font-black uppercase tracking-widest bg-red-50 p-2 rounded-lg">
+                  <Info size={14} /> Atenção: Budget estourado
+                </div>
               )}
             </div>
           </div>
         )}
 
         {seniorityData.length > 0 && (
-          <div className="pt-6 border-t border-slate-200">
-            <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-4">Distribuição de Senioridade</h4>
-            <div className="h-48 w-full">
+          <div className="pt-8 border-t border-slate-100">
+            <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-6">Maturidade do Time</h4>
+            <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
                     data={seniorityData}
                     cx="50%"
                     cy="50%"
-                    innerRadius={45}
-                    outerRadius={65}
-                    paddingAngle={5}
+                    innerRadius={55}
+                    outerRadius={80}
+                    paddingAngle={8}
                     dataKey="value"
                     stroke="none"
                   >
                     {seniorityData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                      <Cell key={`cell-${index}`} fill={[
+                        '#FF4500', // Sênior/Especialista
+                        '#1E293B', // Pleno
+                        '#64748B', // Júnior
+                        '#E2E8F0'  // Outros
+                      ][index % 4]} />
                     ))}
                   </Pie>
                   <RechartsTooltip
-                    contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
+                    contentStyle={{
+                      borderRadius: '16px',
+                      border: 'none',
+                      boxShadow: '0 10px 25px rgba(0,0,0,0.1)',
+                      padding: '12px 16px',
+                      background: 'rgba(255,255,255,0.9)',
+                      backdropFilter: 'blur(8px)'
+                    }}
+                    itemStyle={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}
                   />
-                  <Legend verticalAlign="bottom" height={36} iconSize={8} wrapperStyle={{ fontSize: '11px', fontWeight: 500 }} />
+                  <Legend verticalAlign="bottom" height={36} iconSize={8} iconType="circle" wrapperStyle={{ fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', paddingTop: '20px' }} />
                 </PieChart>
               </ResponsiveContainer>
             </div>

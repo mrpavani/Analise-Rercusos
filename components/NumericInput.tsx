@@ -74,7 +74,7 @@ export const NumericInput: React.FC<Props> = ({
     return (
         <div className="relative group w-full">
             {prefix && (
-                <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 font-bold transition-colors group-focus-within:text-blue-500">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 font-bold transition-colors group-focus-within:text-[#FF4500] uppercase tracking-widest leading-none">
                     {prefix}
                 </span>
             )}
@@ -84,11 +84,11 @@ export const NumericInput: React.FC<Props> = ({
                 onChange={handleChange}
                 onFocus={handleFocus}
                 onBlur={handleBlur}
-                className={`${className} ${prefix ? 'pl-7' : ''} ${suffix ? 'pr-7' : ''}`}
+                className={`${className} ${prefix ? 'pl-9' : ''} ${suffix ? 'pr-9' : ''} transition-all duration-300`}
                 placeholder={placeholder}
             />
             {suffix && (
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 font-bold transition-colors group-focus-within:text-blue-500">
+                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 font-bold transition-colors group-focus-within:text-[#FF4500] uppercase tracking-widest leading-none">
                     {suffix}
                 </span>
             )}

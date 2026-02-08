@@ -86,105 +86,147 @@ export const ProjectSelector: React.FC<ProjectSelectorProps> = ({ onSelectProjec
 
     if (loading) {
         return (
-            <div className="flex items-center justify-center min-h-screen bg-slate-50">
-                <Loader2 className="animate-spin text-blue-600 h-8 w-8" />
+            <div className="flex items-center justify-center min-h-screen bg-[#F8FAFC]">
+                <div className="flex flex-col items-center gap-4">
+                    <Loader2 className="animate-spin text-[#FF4500] h-10 w-10" strokeWidth={1.5} />
+                    <span className="text-xs font-bold text-slate-400 uppercase tracking-widest animate-pulse">Carregando Projetos</span>
+                </div>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-slate-50 p-4 sm:p-8">
-            <div className="max-w-4xl mx-auto">
-                <div className="flex items-center justify-between mb-8">
+        <div className="min-h-screen bg-[#F8FAFC] p-6 sm:p-12 font-sans selection:bg-[#FF4500]/10 selection:text-[#FF4500]">
+            <div className="max-w-5xl mx-auto space-y-12 animate-fluid-reveal">
+
+                {/* Header Section */}
+                <div className="flex items-center justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold text-slate-800">Meus Projetos</h1>
-                        <p className="text-slate-500">Selecione um projeto para continuar ou crie um novo</p>
+                        <div className="flex items-center gap-3 mb-2">
+                            <div className="w-1.5 h-6 bg-[#FF4500] rounded-full"></div>
+                            <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Meus Projetos</h1>
+                        </div>
+                        <p className="text-slate-500 text-sm font-medium">Selecione um projeto para continuar ou crie um novo planejamento.</p>
                     </div>
                     <button
                         onClick={() => supabase.auth.signOut()}
-                        className="text-sm font-medium text-slate-500 hover:text-red-600 transition-colors"
+                        className="text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-red-500 transition-all py-2 px-4 rounded-xl hover:bg-red-50"
                     >
-                        Sair
+                        Sair da Conta
                     </button>
                 </div>
 
-                {/* Draft Mode Option */}
+                {/* Draft Mode Option (Featured) */}
                 {onStartDraft && (
-                    <div className="mb-8">
+                    <div className="relative group overflow-hidden rounded-3xl">
+                        <div className="absolute inset-0 bg-gradient-to-r from-[#FF4500] to-orange-400 opacity-90 group-hover:scale-105 transition-transform duration-700"></div>
+                        <div className="absolute -right-10 -bottom-10 opacity-10 group-hover:scale-110 transition-transform duration-700">
+                            <Zap size={240} strokeWidth={1} />
+                        </div>
+
                         <button
                             onClick={onStartDraft}
-                            className="w-full sm:w-auto flex items-center justify-center gap-3 px-6 py-4 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold rounded-xl shadow-lg shadow-orange-500/20 hover:shadow-orange-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all"
+                            className="relative w-full p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-8 text-white"
                         >
-                            <div className="bg-white/20 p-2 rounded-lg">
-                                <Zap size={24} className="text-white" fill="currentColor" />
+                            <div className="flex items-center gap-6">
+                                <div className="bg-white/20 p-4 rounded-2xl backdrop-blur-sm shadow-xl ring-1 ring-white/30">
+                                    <Zap size={32} className="text-white" fill="currentColor" />
+                                </div>
+                                <div className="text-left">
+                                    <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight mb-1">Simulação Rápida</h3>
+                                    <p className="text-white/80 text-sm font-medium">Inicie uma análise temporária sem necessidade de salvar.</p>
+                                </div>
                             </div>
-                            <div className="text-left">
-                                <span className="block text-sm opacity-90 font-medium">Não quer criar um projeto agora?</span>
-                                <span className="block text-lg">Começar Simulação Rápida</span>
+                            <div className="whitespace-nowrap flex items-center gap-3 px-6 py-3 bg-white text-[#FF4500] rounded-2xl font-bold shadow-2xl group-hover:translate-x-1 transition-transform">
+                                Começar Agora
+                                <Plus size={18} strokeWidth={3} />
                             </div>
                         </button>
                     </div>
                 )}
 
-                {/* Create Project Card */}
-                <div className="bg-white rounded-xl p-6 shadow-sm border border-slate-200 mb-8">
-                    <form onSubmit={handleCreateProject} className="flex gap-4 items-end">
-                        <div className="flex-1">
-                            <label className="block text-sm font-medium text-slate-700 mb-1">Novo Projeto</label>
-                            <input
-                                type="text"
-                                value={newProjectName}
-                                onChange={(e) => setNewProjectName(e.target.value)}
-                                placeholder="Ex: Análise Q1 2024"
-                                className="block w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none"
-                            />
-                        </div>
-                        <button
-                            type="submit"
-                            disabled={creating || !newProjectName.trim()}
-                            className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-all shadow-sm disabled:opacity-70 disabled:cursor-not-allowed flex items-center gap-2"
-                        >
-                            {creating ? <Loader2 className="animate-spin h-5 w-5" /> : <Plus size={20} />}
-                            Criar
-                        </button>
-                    </form>
-                    {createError && <p className="text-red-500 text-sm mt-2">{createError}</p>}
-                </div>
-
-                {/* Project List */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {projects.map((project) => (
-                        <div
-                            key={project.id}
-                            onClick={() => onSelectProject(project.id, project.name)}
-                            className="group bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-200 transition-all cursor-pointer relative"
-                        >
-                            <div className="flex items-start justify-between mb-4">
-                                <div className="bg-blue-50 p-3 rounded-lg group-hover:bg-blue-100 transition-colors">
-                                    <FolderOpen className="text-blue-600 h-6 w-6" />
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                    {/* Create New Project Form */}
+                    <div className="lg:col-span-1">
+                        <div className="modern-card p-8 bg-white sticky top-12 border-slate-100 shadow-premium">
+                            <h3 className="text-sm font-bold text-slate-900 mb-6 flex items-center gap-2">
+                                <div className="p-1 px-2 bg-slate-900 text-white rounded text-[10px] font-black transition-colors">NEW</div>
+                                Criar Novo Projeto
+                            </h3>
+                            <form onSubmit={handleCreateProject} className="space-y-6">
+                                <div className="space-y-2">
+                                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Nome do Projeto</label>
+                                    <input
+                                        type="text"
+                                        value={newProjectName}
+                                        onChange={(e) => setNewProjectName(e.target.value)}
+                                        placeholder="Ex: Squad Growth 2025"
+                                        className="w-full px-4 py-3.5 bg-slate-50 border border-slate-100 rounded-xl focus:bg-white focus:border-[#FF4500] focus:ring-1 focus:ring-[#FF4500]/20 transition-all outline-none font-medium placeholder:text-slate-300"
+                                    />
                                 </div>
                                 <button
-                                    onClick={(e) => handleDeleteProject(project.id, e)}
-                                    className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors opacity-0 group-hover:opacity-100"
-                                    title="Excluir projeto"
+                                    type="submit"
+                                    disabled={creating || !newProjectName.trim()}
+                                    className="btn-premium w-full py-4 rounded-xl shadow-premium flex items-center justify-center gap-3"
                                 >
-                                    <Trash2 size={18} />
+                                    {creating ? <Loader2 className="animate-spin h-5 w-5" /> : <Plus size={18} strokeWidth={2.5} />}
+                                    Criar Projeto
                                 </button>
-                            </div>
-                            <h3 className="font-bold text-lg text-slate-800 mb-1 group-hover:text-blue-700 transition-colors">
-                                {project.name}
-                            </h3>
-                            <p className="text-xs text-slate-400">
-                                Criado em {new Date(project.created_at).toLocaleDateString()}
-                            </p>
+                                {createError && <p className="text-red-500 text-[10px] font-bold uppercase tracking-wide text-center mt-4">{createError}</p>}
+                            </form>
                         </div>
-                    ))}
+                    </div>
 
-                    {projects.length === 0 && (
-                        <div className="col-span-full text-center py-12 text-slate-400 bg-slate-50/50 rounded-xl border-2 border-dashed border-slate-200">
-                            <p>Nenhum projeto encontrado. Crie um para começar.</p>
+                    {/* Project List */}
+                    <div className="lg:col-span-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            {projects.map((project) => (
+                                <div
+                                    key={project.id}
+                                    onClick={() => onSelectProject(project.id, project.name)}
+                                    className="modern-card group p-6 bg-white border-slate-100 shadow-sm hover:shadow-premium hover:border-[#FF4500]/20 transition-all cursor-pointer relative flex flex-col h-48"
+                                >
+                                    <div className="flex items-start justify-between mb-auto">
+                                        <div className="p-3 bg-slate-50 text-slate-400 rounded-2xl group-hover:bg-[#FF4500]/5 group-hover:text-[#FF4500] transition-all">
+                                            <FolderOpen size={24} strokeWidth={1.5} />
+                                        </div>
+                                        <button
+                                            onClick={(e) => handleDeleteProject(project.id, e)}
+                                            className="p-2 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0"
+                                            title="Excluir projeto"
+                                        >
+                                            <Trash2 size={18} strokeWidth={1.5} />
+                                        </button>
+                                    </div>
+                                    <div>
+                                        <h3 className="font-extrabold text-lg text-slate-900 mb-1 group-hover:text-[#FF4500] transition-colors line-clamp-1">
+                                            {project.name}
+                                        </h3>
+                                        <div className="flex items-center gap-3 mt-2">
+                                            <div className="flex items-center gap-1.5 px-2 py-0.5 bg-slate-50 text-slate-400 text-[9px] font-bold uppercase tracking-widest rounded-md border border-slate-100">
+                                                ID: {project.id.substring(0, 4)}
+                                            </div>
+                                            <span className="text-[10px] text-slate-400 font-medium">
+                                                {new Date(project.created_at).toLocaleDateString('pt-BR', { month: 'short', day: 'numeric', year: 'numeric' })}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+
+                            {projects.length === 0 && (
+                                <div className="col-span-full py-16 text-center modern-card bg-slate-50/50 border-dashed border-2 border-slate-200">
+                                    <div className="flex flex-col items-center gap-4">
+                                        <FolderOpen size={48} className="text-slate-200" strokeWidth={1} />
+                                        <div className="space-y-1">
+                                            <p className="text-slate-500 font-bold text-sm">Sua biblioteca está vazia</p>
+                                            <p className="text-slate-400 text-xs font-medium">Crie seu primeiro projeto para começar a análise de recursos.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
                         </div>
-                    )}
+                    </div>
                 </div>
             </div>
         </div>

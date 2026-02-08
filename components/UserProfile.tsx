@@ -68,29 +68,30 @@ export const UserProfile: React.FC<Props> = ({ userSession, userProfile, onProfi
         }
     };
 
-    const inputClass = "w-full bg-slate-50 border-slate-200 text-slate-800 text-sm rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 block p-3.5 transition-all outline-none";
-    const labelClass = "block mb-2 text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em] ml-1";
+    const inputClass = "w-full bg-white border border-slate-200 text-slate-900 text-sm rounded-xl focus:border-[#FF4500] focus:ring-1 focus:ring-[#FF4500]/20 block p-3.5 transition-all outline-none";
+    const labelClass = "block mb-2 text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1";
 
     return (
-        <div className="max-w-4xl mx-auto space-y-8 animate-fade-in pb-20">
+        <div className="max-w-4xl mx-auto space-y-10 animate-fluid-reveal pb-20">
 
             {/* Profile Header */}
-            <div className="premium-card p-8 bg-white border border-slate-100 flex flex-col md:flex-row items-center gap-8">
-                <div className="w-24 h-24 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl flex items-center justify-center text-white shadow-2xl shadow-blue-200 shrink-0">
-                    <User size={48} />
+            <div className="modern-card p-10 bg-white flex flex-col md:flex-row items-center gap-10">
+                <div className="w-28 h-28 bg-slate-900 rounded-[2rem] flex items-center justify-center text-white shadow-premium shrink-0 relative overflow-hidden group">
+                    <div className="absolute inset-0 bg-gradient-to-br from-[#FF4500] to-orange-600 opacity-0 group-hover:opacity-10 transition-opacity"></div>
+                    <User size={56} strokeWidth={1.5} />
                 </div>
-                <div className="text-center md:text-left space-y-2">
-                    <h2 className="text-3xl font-black text-slate-900 tracking-tight">{userProfile?.full_name || 'Usuário'}</h2>
+                <div className="text-center md:text-left space-y-4">
+                    <h2 className="text-4xl font-extrabold text-slate-900 tracking-tight">{userProfile?.full_name || 'Usuário'}</h2>
                     <div className="flex flex-wrap justify-center md:justify-start gap-3">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200 uppercase tracking-widest">
+                        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] font-bold bg-slate-50 text-slate-500 border border-slate-100 uppercase tracking-widest">
                             <Mail size={12} /> {userSession?.user?.email}
                         </span>
                         {userProfile?.is_admin ? (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-blue-50 text-blue-600 border border-blue-100 uppercase tracking-widest">
+                            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] font-bold bg-orange-50 text-[#FF4500] border border-orange-100 uppercase tracking-widest">
                                 <Shield size={12} /> Administrador
                             </span>
                         ) : (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200 uppercase tracking-widest">
+                            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] font-bold bg-slate-50 text-slate-500 border border-slate-100 uppercase tracking-widest">
                                 <User size={12} /> Visualizador
                             </span>
                         )}
@@ -99,26 +100,29 @@ export const UserProfile: React.FC<Props> = ({ userSession, userProfile, onProfi
             </div>
 
             {message && (
-                <div className={`p-4 rounded-2xl text-sm font-semibold animate-in zoom-in-95 duration-200 flex items-start gap-3 shadow-sm ${message.type === 'error' ? 'bg-red-50 text-red-700 border border-red-100' : 'bg-green-50 text-green-700 border border-green-100'
+                <div className={`p-5 rounded-2xl text-sm font-bold animate-fluid-reveal flex items-start gap-4 shadow-sm border ${message.type === 'error' ? 'bg-red-50 text-red-700 border-red-100' : 'bg-emerald-50 text-emerald-700 border-emerald-100'
                     }`}>
-                    {message.type === 'success' ? <CheckCircle2 size={18} className="mt-0.5 shrink-0" /> : <AlertCircle size={18} className="mt-0.5 shrink-0" />}
+                    {message.type === 'success' ? <CheckCircle2 size={20} className="mt-0.5 shrink-0" /> : <AlertCircle size={20} className="mt-0.5 shrink-0" />}
                     {message.text}
                 </div>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
 
                 {/* Personal Info Form */}
-                <div className="premium-card p-8 bg-white border border-slate-100 space-y-6">
-                    <div className="flex items-center gap-3 mb-2">
-                        <div className="p-2 bg-blue-50 rounded-xl text-blue-600">
-                            <User size={20} />
+                <div className="modern-card p-8 bg-white space-y-8">
+                    <div className="flex items-center gap-4">
+                        <div className="p-3 bg-slate-50 rounded-2xl text-slate-900 shadow-sm">
+                            <User size={20} strokeWidth={2.5} />
                         </div>
-                        <h3 className="text-lg font-bold text-slate-800">Dados Pessoais</h3>
+                        <div>
+                            <h3 className="text-lg font-bold text-slate-900 tracking-tight">Dados Pessoais</h3>
+                            <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-0.5">Mantenha seu perfil atualizado</p>
+                        </div>
                     </div>
 
                     <form onSubmit={handleUpdateProfile} className="space-y-6">
-                        <div>
+                        <div className="space-y-2">
                             <label className={labelClass}>Email (Não editável)</label>
                             <div className="relative group">
                                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-300">
@@ -128,22 +132,22 @@ export const UserProfile: React.FC<Props> = ({ userSession, userProfile, onProfi
                                     type="email"
                                     value={userSession?.user?.email || ''}
                                     disabled
-                                    className={`${inputClass} pl-11 bg-slate-100 text-slate-400 cursor-not-allowed border-transparent shadow-none`}
+                                    className={`${inputClass} pl-11 bg-slate-50 text-slate-400 cursor-not-allowed border-transparent`}
                                 />
                             </div>
                         </div>
 
-                        <div>
+                        <div className="space-y-2">
                             <label className={labelClass}>Nome Completo</label>
                             <div className="relative group">
-                                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-500 transition-colors">
+                                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#FF4500] transition-colors">
                                     <User size={18} />
                                 </div>
                                 <input
                                     type="text"
                                     value={fullName}
                                     onChange={(e) => setFullName(e.target.value)}
-                                    className={`${inputClass} pl-11 shadow-inner`}
+                                    className={`${inputClass} pl-11`}
                                     placeholder="Seu nome"
                                     required
                                 />
@@ -153,7 +157,7 @@ export const UserProfile: React.FC<Props> = ({ userSession, userProfile, onProfi
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full flex items-center justify-center gap-2 py-4 px-6 bg-slate-900 hover:bg-black text-white font-bold rounded-2xl transition-all shadow-xl shadow-slate-200 active:scale-95 disabled:opacity-50"
+                            className="btn-premium w-full py-4 rounded-xl shadow-premium"
                         >
                             {loading ? <Loader2 className="animate-spin h-5 w-5" /> : <Save size={18} />}
                             Salvar Alterações
@@ -162,26 +166,29 @@ export const UserProfile: React.FC<Props> = ({ userSession, userProfile, onProfi
                 </div>
 
                 {/* Password Management */}
-                <div className="premium-card p-8 bg-white border border-slate-100 space-y-6">
-                    <div className="flex items-center gap-3 mb-2">
-                        <div className="p-2 bg-indigo-50 rounded-xl text-indigo-600">
-                            <KeyRound size={20} />
+                <div className="modern-card p-8 bg-white space-y-8">
+                    <div className="flex items-center gap-4">
+                        <div className="p-3 bg-slate-50 rounded-2xl text-slate-900 shadow-sm">
+                            <KeyRound size={20} strokeWidth={2.5} />
                         </div>
-                        <h3 className="text-lg font-bold text-slate-800">Segurança</h3>
+                        <div>
+                            <h3 className="text-lg font-bold text-slate-900 tracking-tight">Segurança</h3>
+                            <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-0.5">Altere sua senha de acesso</p>
+                        </div>
                     </div>
 
                     <form onSubmit={handleChangePassword} className="space-y-6">
-                        <div>
+                        <div className="space-y-2">
                             <label className={labelClass}>Nova Senha</label>
                             <div className="relative group">
-                                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-indigo-500 transition-colors">
+                                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#FF4500] transition-colors">
                                     <Lock size={18} />
                                 </div>
                                 <input
                                     type={showPassword ? 'text' : 'password'}
                                     value={newPassword}
                                     onChange={(e) => setNewPassword(e.target.value)}
-                                    className={`${inputClass} pl-11 pr-12 shadow-inner`}
+                                    className={`${inputClass} pl-11 pr-12`}
                                     placeholder="••••••••"
                                     required
                                     minLength={6}
@@ -189,24 +196,24 @@ export const UserProfile: React.FC<Props> = ({ userSession, userProfile, onProfi
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-indigo-500 transition-colors"
+                                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-[#FF4500] transition-all"
                                 >
                                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                                 </button>
                             </div>
                         </div>
 
-                        <div>
+                        <div className="space-y-2">
                             <label className={labelClass}>Confirmar Nova Senha</label>
                             <div className="relative group">
-                                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-indigo-500 transition-colors">
+                                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#FF4500] transition-colors">
                                     <Lock size={18} />
                                 </div>
                                 <input
                                     type={showPassword ? 'text' : 'password'}
                                     value={confirmPassword}
                                     onChange={(e) => setConfirmPassword(e.target.value)}
-                                    className={`${inputClass} pl-11 shadow-inner`}
+                                    className={`${inputClass} pl-11`}
                                     placeholder="••••••••"
                                     required
                                     minLength={6}
@@ -217,7 +224,7 @@ export const UserProfile: React.FC<Props> = ({ userSession, userProfile, onProfi
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full flex items-center justify-center gap-2 py-4 px-6 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl transition-all shadow-xl shadow-blue-200 active:scale-95 disabled:opacity-50"
+                            className="btn-premium w-full py-4 rounded-xl shadow-premium bg-slate-900 hover:bg-black"
                         >
                             {loading ? <Loader2 className="animate-spin h-5 w-5" /> : <Lock size={18} />}
                             Atualizar Senha

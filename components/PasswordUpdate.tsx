@@ -39,58 +39,59 @@ export const PasswordUpdate: React.FC<Props> = ({ onComplete }) => {
     };
 
     return (
-        <div className="flex items-center justify-center min-h-screen bg-slate-50 p-4 font-inter text-slate-800">
-            <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl p-8 border border-slate-100 animate-fade-in">
-                <div className="text-center mb-8">
-                    <div className="mx-auto w-14 h-14 bg-emerald-600 rounded-2xl flex items-center justify-center shadow-xl shadow-emerald-200 mb-6">
-                        <ShieldCheck className="text-white w-7 h-7" />
+        <div className="flex items-center justify-center min-h-screen bg-[#F8FAFC] p-4 font-sans text-slate-900 selection:bg-[#FF4500]/10 selection:text-[#FF4500]">
+            <div className="w-full max-w-md bg-white rounded-[32px] shadow-premium p-10 border border-white animate-fluid-reveal">
+                <div className="text-center mb-10">
+                    <div className="mx-auto w-16 h-16 bg-slate-900 rounded-3xl flex items-center justify-center shadow-premium mb-8 relative group">
+                        <div className="absolute inset-0 bg-gradient-to-tr from-[#FF4500] to-orange-400 opacity-0 group-hover:opacity-100 transition-opacity rounded-3xl"></div>
+                        <ShieldCheck className="text-white w-7 h-7 relative z-10" strokeWidth={1.5} />
                     </div>
                     <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
                         Nova Senha
                     </h1>
-                    <p className="text-slate-500 mt-2 text-sm">
-                        Crie uma senha forte para garantir a segurança do seu acesso.
+                    <p className="text-slate-500 mt-3 text-sm font-medium leading-relaxed">
+                        Crie uma senha forte para garantir a segurança máxima do seu acesso ao sistema.
                     </p>
                 </div>
 
-                <form onSubmit={handleUpdate} className="space-y-5">
-                    <div>
-                        <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em] mb-1.5 ml-1">Nova Senha</label>
+                <form onSubmit={handleUpdate} className="space-y-6">
+                    <div className="space-y-2">
+                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1 ml-1">Senha de Acesso</label>
                         <div className="relative group">
-                            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-emerald-500 text-slate-400">
-                                <Lock size={18} />
+                            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-[#FF4500] text-slate-300">
+                                <Lock size={20} strokeWidth={1.5} />
                             </div>
                             <input
                                 type={showPassword ? 'text' : 'password'}
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                className="block w-full pl-11 pr-12 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all outline-none text-slate-800 font-medium placeholder:text-slate-400 shadow-inner"
-                                placeholder="••••••••"
+                                className="block w-full pl-12 pr-12 py-4 bg-slate-50/50 border border-slate-100 rounded-[20px] focus:bg-white focus:border-[#FF4500] focus:ring-1 focus:ring-[#FF4500]/20 transition-all outline-none text-slate-900 font-medium placeholder:text-slate-300 shadow-inner"
+                                placeholder="Crie sua nova senha"
                                 required
                                 minLength={6}
                             />
                             <button
                                 type="button"
                                 onClick={() => setShowPassword(!showPassword)}
-                                className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-emerald-500 transition-colors"
+                                className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-[#FF4500] transition-colors"
                             >
-                                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                {showPassword ? <EyeOff size={20} strokeWidth={1.5} /> : <Eye size={20} strokeWidth={1.5} />}
                             </button>
                         </div>
                     </div>
 
-                    <div>
-                        <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em] mb-1.5 ml-1">Confirmar Senha</label>
+                    <div className="space-y-2">
+                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1 ml-1">Confirmar Senha</label>
                         <div className="relative group">
-                            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-emerald-500 text-slate-400">
-                                <Lock size={18} />
+                            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-[#FF4500] text-slate-300">
+                                <Lock size={20} strokeWidth={1.5} />
                             </div>
                             <input
                                 type={showPassword ? 'text' : 'password'}
                                 value={confirmPassword}
                                 onChange={(e) => setConfirmPassword(e.target.value)}
-                                className="block w-full pl-11 pr-12 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all outline-none text-slate-800 font-medium placeholder:text-slate-400 shadow-inner"
-                                placeholder="••••••••"
+                                className="block w-full pl-12 pr-12 py-4 bg-slate-50/50 border border-slate-100 rounded-[20px] focus:bg-white focus:border-[#FF4500] focus:ring-1 focus:ring-[#FF4500]/20 transition-all outline-none text-slate-900 font-medium placeholder:text-slate-300 shadow-inner"
+                                placeholder="Confirme sua nova senha"
                                 required
                                 minLength={6}
                             />
@@ -98,27 +99,33 @@ export const PasswordUpdate: React.FC<Props> = ({ onComplete }) => {
                     </div>
 
                     {message && (
-                        <div className={`p-4 rounded-2xl text-sm font-semibold animate-in zoom-in-95 duration-200 flex items-start gap-3 ${message.type === 'error' ? 'bg-red-50 text-red-700 border border-red-100' : 'bg-green-50 text-green-700 border border-green-100'
+                        <div className={`p-5 rounded-[20px] text-sm font-bold animate-in zoom-in-95 duration-300 flex items-start gap-4 border ${message.type === 'error' ? 'bg-red-50 text-red-700 border-red-100' : 'bg-emerald-50 text-emerald-700 border-emerald-100'
                             }`}>
-                            {message.type === 'success' && <CheckCircle2 size={18} className="mt-0.5 shrink-0" />}
-                            {message.text}
+                            {message.type === 'success' && <CheckCircle2 size={20} className="mt-0.5 shrink-0" />}
+                            <span className="uppercase tracking-wide text-xs">{message.text}</span>
                         </div>
                     )}
 
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full flex items-center justify-center py-4 px-6 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold rounded-2xl transition-all shadow-xl shadow-emerald-200 active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed text-sm"
+                        className="btn-premium w-full py-4.5 rounded-[20px] shadow-premium flex items-center justify-center gap-3 transition-all active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100"
                     >
                         {loading ? (
-                            <Loader2 className="animate-spin h-5 w-5" />
+                            <Loader2 className="animate-spin h-6 w-6" />
                         ) : (
-                            <span className="flex items-center gap-2">
-                                Atualizar Senha <ArrowRight size={18} />
+                            <span className="flex items-center gap-3 font-extrabold uppercase tracking-widest text-sm">
+                                Atualizar Credenciais <ArrowRight size={20} strokeWidth={2.5} />
                             </span>
                         )}
                     </button>
                 </form>
+
+                <div className="mt-10 text-center">
+                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.1em] leading-relaxed">
+                        Sua segurança é nossa prioridade.<br />Use senhas complexas e únicas.
+                    </p>
+                </div>
             </div>
         </div>
     );

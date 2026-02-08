@@ -1,71 +1,124 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Simulador de Preços de Squad</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-      :root {
-        --primary-blue: #2563eb; /* blue-600 */
-      }
 
-      body { 
-        font-family: 'Inter', sans-serif; 
-        background-color: #f8fafc; 
-        color: #1e293b;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Preços de Squad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FF4500', // International Orange
+            secondary: '#1E293B', // Slate 800
+            'accent': '#FF4500',
+            'surface': '#FFFFFF',
+            'background': '#F8FAFC',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          borderRadius: {
+            'none': '0',
+            'sm': '8px',
+            DEFAULT: '12px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            '2xl': '32px',
+            'full': '9999px',
+          },
+          boxShadow: {
+            'soft': '0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05)',
+            'premium': '0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05)',
+            'card': '0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)',
+          }
+        }
       }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --primary-orange: #FF4500;
+      --background: #F8FAFC;
+      --foreground: #0F172A;
+      --border: #E2E8F0;
+    }
 
-      /* Premium Selection Style */
-      ::selection {
-        background-color: #bfdbfe;
-        color: #1e3a8a;
-      }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-      /* Custom scrollbar */
-      ::-webkit-scrollbar { width: 8px; }
-      ::-webkit-scrollbar-track { background: #f1f5f9; }
-      ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-      ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    /* Premium Selection Style */
+    ::selection {
+      background-color: var(--primary-orange);
+      color: #FFFFFF;
+    }
 
-      /* Global Input Styling */
-      /* Enforcing White Background, Black Text, Subtle Border */
-      input:not([type="range"]), select, textarea {
-        font-family: 'Inter', sans-serif;
-        background-color: #ffffff !important;
-        color: #000000 !important;
-        border: 1px solid #cbd5e1 !important; /* slate-300, roughly #ccc */
-        border-radius: 0.5rem; /* rounded-lg */
-        transition: border-color 0.2s, box-shadow 0.2s;
-      }
+    /* Custom scrollbar - Subtle Modern */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
 
-      /* Hover State */
-      input:not([type="range"]):hover, select:hover, textarea:hover {
-        border-color: #94a3b8 !important; /* slightly darker on hover */
-      }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
 
-      /* Focus State - 2px Blue Outline */
-      input:not([type="range"]):focus, select:focus, textarea:focus {
-        outline: 2px solid var(--primary-blue) !important;
-        outline-offset: 1px;
-        border-color: #475569 !important; /* slate-600 */
-        box-shadow: none !important; /* override tailwind default rings */
-      }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 20px;
+      border: 2px solid var(--background);
+    }
 
-      /* Clean up Number Inputs */
-      input[type=number]::-webkit-inner-spin-button, 
-      input[type=number]::-webkit-outer-spin-button { 
-        -webkit-appearance: none; 
-        margin: 0; 
-      }
-      input[type=number] {
-        -moz-appearance: textfield;
-      }
-    </style>
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Global Input Styling - Refined Modern */
+    input:not([type="range"]),
+    select,
+    textarea {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff !important;
+      color: #1E293B !important;
+      border: 1px solid #E2E8F0 !important;
+      border-radius: 8px !important;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 0.875rem !important;
+    }
+
+    /* Focus State - Subtle Blueish Glow with Orange border */
+    input:not([type="range"]):focus,
+    select:focus,
+    textarea:focus {
+      outline: none !important;
+      border-color: var(--primary-orange) !important;
+      box-shadow: 0 0 0 4px rgba(255, 69, 0, 0.1) !important;
+      transform: translateY(-1px);
+    }
+
+    /* Clean up Number Inputs */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      appearance: none;
+      margin: 0;
+    }
+
+    input[type=number] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+  </style>
   <script type="importmap">
 {
   "imports": {
@@ -77,10 +130,12 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/index.css">
+  <link rel="stylesheet" href="/index.css">
 </head>
-  <body>
-    <div id="root"></div>
+
+<body>
+  <div id="root"></div>
   <script type="module" src="/index.tsx"></script>
 </body>
+
 </html>

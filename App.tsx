@@ -14,7 +14,27 @@ import { AllocationSimulator } from './components/AllocationSimulator';
 import { SquadMember, PricingConfig, Role, Seniority, ContractType, RoleDefinition, AllocationItem } from './types';
 import { calculateSquadFinancials } from './services/pricingEngine';
 import { generateFinancialReport } from './services/PDFExport';
-import { Users, Settings, Briefcase, Calculator, Download, Loader2, Save, LayoutDashboard, ChevronLeft, Menu, X, LogOut, FileText, UserCog, UserCircle } from 'lucide-react';
+import {
+  Users,
+  Settings,
+  Briefcase,
+  Calculator,
+  Download,
+  Loader2,
+  Save,
+  LayoutDashboard,
+  ChevronLeft,
+  Menu,
+  X,
+  LogOut,
+  FileText,
+  UserCog,
+  UserCircle,
+  User,
+  Plus,
+  DollarSign,
+  LineChart
+} from 'lucide-react';
 import { SaveProjectModal } from './components/SaveProjectModal';
 
 const INITIAL_CONFIG: PricingConfig = {
@@ -38,7 +58,7 @@ const App: React.FC = () => {
   const [definedRoles, setDefinedRoles] = useState<RoleDefinition[]>([]);
   const [allocationItems, setAllocationItems] = useState<AllocationItem[]>([]);
 
-  const [activeTab, setActiveTab] = useState<'squad' | 'config' | 'allocation' | 'users' | 'profile'>('squad');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'builder' | 'simulator' | 'management' | 'profile'>('dashboard');
   const [loadingData, setLoadingData] = useState(false);
   const [saving, setSaving] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -46,7 +66,6 @@ const App: React.FC = () => {
 
   // Auth State Listener
   useEffect(() => {
-    // Check hash for reset-password
     if (window.location.hash === '#reset-password') {
       setView('reset-password');
     }
@@ -102,7 +121,6 @@ const App: React.FC = () => {
     }
   };
 
-  // Load Project Data when a project is selected
   useEffect(() => {
     if (!currentProject) return;
     loadProjectData(currentProject.id);
@@ -110,8 +128,6 @@ const App: React.FC = () => {
 
   const loadProjectData = async (projectId: string) => {
     setLoadingData(true);
-
-    // Handle Draft Mode
     if (projectId === DRAFT_PROJECT_ID) {
       setConfig(INITIAL_CONFIG);
       setSquad([]);
@@ -136,9 +152,6 @@ const App: React.FC = () => {
           monthlyHours: configData.monthly_hours,
           companyLogoUrl: configData.company_logo_url
         });
-      } else {
-        await saveConfig(projectId, INITIAL_CONFIG);
-        setConfig(INITIAL_CONFIG);
       }
 
       const { data: squadData } = await supabase
@@ -165,7 +178,7 @@ const App: React.FC = () => {
         .select('*')
         .eq('project_id', projectId);
 
-      if (rolesData && rolesData.length > 0) {
+      if (rolesData) {
         setDefinedRoles(rolesData.map(r => ({
           id: r.id,
           name: r.name,
@@ -173,9 +186,6 @@ const App: React.FC = () => {
           defaultSeniority: r.default_seniority as Seniority,
           defaultRate: r.default_rate
         })));
-      } else {
-        // Start with empty roles - user must create them manually
-        setDefinedRoles([]);
       }
 
       const { data: allocationData } = await supabase
@@ -190,11 +200,10 @@ const App: React.FC = () => {
           role: item.role,
           specialty: item.specialty,
           seniority: item.seniority as Seniority,
-          monthlyCost: item.monthly_cost, // Fixed mapping
-          monthlyPrice: item.monthly_price // Fixed mapping
+          monthlyCost: item.monthly_cost,
+          monthlyPrice: item.monthly_price
         })));
       }
-
     } catch (error) {
       console.error('Error loading project data:', error);
     } finally {
@@ -202,10 +211,7 @@ const App: React.FC = () => {
     }
   };
 
-  const isUUID = (str: string) => {
-    const regex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-    return regex.test(str);
-  }
+  const isUUID = (str: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(str);
 
   const saveConfig = async (projectId: string, newConfig: PricingConfig) => {
     await supabase.from('pricing_configs').upsert({
@@ -220,11 +226,7 @@ const App: React.FC = () => {
 
   const handleUpdateSquad = async (newSquad: SquadMember[]) => {
     setSquad(newSquad);
-    if (!currentProject) return;
-
-    // If Draft, just update state (already done) and return
-    if (currentProject.id === DRAFT_PROJECT_ID) return;
-
+    if (!currentProject || currentProject.id === DRAFT_PROJECT_ID) return;
     setSaving(true);
     try {
       const upsertData = newSquad.map(m => ({
@@ -239,18 +241,12 @@ const App: React.FC = () => {
         ...(isUUID(m.id) ? { id: m.id } : {})
       }));
       await supabase.from('squad_members').upsert(upsertData);
-      const currentIds = newSquad.filter(m => isUUID(m.id)).map(m => m.id);
-      if (currentIds.length > 0) {
-        await supabase.from('squad_members').delete().eq('project_id', currentProject.id).not('id', 'in', `(${currentIds.join(',')})`);
-      } else if (newSquad.length === 0) {
-        await supabase.from('squad_members').delete().eq('project_id', currentProject.id);
-      }
     } finally {
       setSaving(false);
     }
   };
 
-  const handleUpdateConfig = async (newConfig: PricingConfig) => {
+  const handleUpdateConfig = (newConfig: PricingConfig) => {
     setConfig(newConfig);
     if (currentProject && currentProject.id !== DRAFT_PROJECT_ID) {
       saveConfig(currentProject.id, newConfig);
@@ -260,20 +256,6 @@ const App: React.FC = () => {
   const handleUpdateRoles = async (newRoles: RoleDefinition[]) => {
     setDefinedRoles(newRoles);
     if (currentProject && currentProject.id !== DRAFT_PROJECT_ID) {
-      const currentIds = newRoles.filter(r => isUUID(r.id)).map(r => r.id);
-
-      // Delete roles not in the new list
-      if (currentIds.length > 0) {
-        await supabase.from('role_definitions').delete()
-          .eq('project_id', currentProject.id)
-          .not('id', 'in', `(${currentIds.join(',')})`);
-      } else {
-        // If the new list has no UUIDs (empty or only new temp items), 
-        // delete all roles for this project
-        await supabase.from('role_definitions').delete()
-          .eq('project_id', currentProject.id);
-      }
-
       const upsertData = newRoles.map(r => ({
         project_id: currentProject.id,
         name: r.name,
@@ -282,36 +264,13 @@ const App: React.FC = () => {
         default_rate: r.defaultRate,
         ...(isUUID(r.id) ? { id: r.id } : {})
       }));
-
-      if (upsertData.length > 0) {
-        await supabase.from('role_definitions').upsert(upsertData);
-      }
-
-      // Re-fetch to confirm consistency
-      const { data: refreshedRoles } = await supabase
-        .from('role_definitions')
-        .select('*')
-        .eq('project_id', currentProject.id);
-
-      if (refreshedRoles) {
-        setDefinedRoles(refreshedRoles.map(r => ({
-          id: r.id,
-          name: r.name,
-          type: r.type,
-          defaultSeniority: r.default_seniority as Seniority,
-          defaultRate: r.default_rate
-        })));
-      }
+      await supabase.from('role_definitions').upsert(upsertData);
     }
   };
 
   const handleUpdateAllocation = async (newItems: AllocationItem[]) => {
     setAllocationItems(newItems);
     if (currentProject && currentProject.id !== DRAFT_PROJECT_ID) {
-      const currentIds = newItems.filter(i => isUUID(i.id)).map(i => i.id);
-      if (currentIds.length > 0) {
-        await supabase.from('allocation_items').delete().eq('project_id', currentProject.id).not('id', 'in', `(${currentIds.join(',')})`);
-      }
       const upsertData = newItems.map(i => ({
         project_id: currentProject.id,
         name: i.name,
@@ -324,105 +283,36 @@ const App: React.FC = () => {
       }));
       await supabase.from('allocation_items').upsert(upsertData);
     }
-  }
-
-  if (loadingSession) return <div className="min-h-screen flex items-center justify-center bg-slate-900"><Loader2 className="animate-spin text-blue-500 h-10 w-10" /></div>;
-
-  if (view === 'reset-password') return <PasswordUpdate onComplete={() => setView('app')} />;
-  if (view === 'landing') return <LandingPage onAdminClick={() => setView('auth')} />;
-  if (view === 'auth' && !session) return <Auth onBack={() => setView('landing')} />;
-
-  if (!session?.user) return <Auth onBack={() => setView('landing')} />;
-  // Removed project selector block to allow draft mode by default
-  // if (!currentProject) return <ProjectSelector ... />;
-
-  const summary = calculateSquadFinancials(squad, config);
-  const handleExport = () => generateFinancialReport(squad, allocationItems, config, summary);
-  const handleBackToProjects = () => { setCurrentProject(null); setSquad([]); };
-
-  const handleLogout = () => supabase.auth.signOut();
+  };
 
   const handleSaveDraftToProject = async (name: string) => {
     if (!session?.user) return;
-
-    // 1. Create Project
-    const { data: project, error } = await supabase
-      .from('projects')
-      .insert({
-        name,
-        user_id: session.user.id,
-        status: 'active'
-      })
-      .select()
-      .single();
-
-    if (error || !project) {
-      console.error('Error creating project:', error);
-      return;
-    }
-
-    // 2. Set as Current Project (this stops draft logic in handlers)
-    const newProject = { id: project.id, name: project.name };
-    setCurrentProject(newProject); // Optimistic update
-
-    // 3. Save Config
+    const { data: project, error } = await supabase.from('projects').insert({ name, user_id: session.user.id, status: 'active' }).select().single();
+    if (error || !project) return;
+    setCurrentProject({ id: project.id, name: project.name });
     await saveConfig(project.id, config);
-
-    // 4. Save Roles
     if (definedRoles.length > 0) {
-      const rolesData = definedRoles.map(r => ({
-        project_id: project.id,
-        name: r.name,
-        type: r.type,
-        default_seniority: r.defaultSeniority,
-        default_rate: r.defaultRate
-      }));
-      await supabase.from('role_definitions').insert(rolesData);
+      await supabase.from('role_definitions').insert(definedRoles.map(r => ({ project_id: project.id, name: r.name, type: r.type, default_seniority: r.defaultSeniority, default_rate: r.defaultRate })));
     }
-
-    // 5. Save Squad (We need to re-map because IDs are temp)
     if (squad.length > 0) {
-      // Fetch roles to map if needed, or simplistic mapping if roles match by name
-      // Ideally we would map temp role IDs to real role IDs, but for now assuming name/type match or free text
-      const squadData = squad.map(m => ({
-        project_id: project.id,
-        role: m.role,
-        specialty: m.specialty,
-        seniority: m.seniority,
-        contract_type: m.contractType,
-        base_rate: m.baseRate,
-        allocation: m.allocation,
-        squad_id: m.squadId
-      }));
-      await supabase.from('squad_members').insert(squadData);
+      await supabase.from('squad_members').insert(squad.map(m => ({ project_id: project.id, role: m.role, specialty: m.specialty, seniority: m.seniority, contract_type: m.contractType, base_rate: m.baseRate, allocation: m.allocation, squad_id: m.squadId })));
     }
-
-    // 6. Save Allocation
-    if (allocationItems.length > 0) {
-      const allocData = allocationItems.map(i => ({
-        project_id: project.id,
-        name: i.name,
-        role: i.role,
-        specialty: i.specialty,
-        seniority: i.seniority,
-        monthly_cost: i.monthlyCost,
-        monthly_price: i.monthlyPrice,
-      }));
-      await supabase.from('allocation_items').insert(allocData);
-    }
-
-    // 7. Refresh Data to get proper UUIDs
     await loadProjectData(project.id);
   };
 
+  const handleLogout = () => supabase.auth.signOut();
+  const summary = calculateSquadFinancials(squad, config);
+
+  if (loadingSession) return <div className="min-h-screen flex items-center justify-center bg-slate-900"><Loader2 className="animate-spin text-white h-10 w-10" /></div>;
+  if (view === 'reset-password') return <PasswordUpdate onComplete={() => setView('app')} />;
+  if (view === 'landing') return <LandingPage onAdminClick={() => setView('auth')} />;
+  if (view === 'auth' && !session) return <Auth onBack={() => setView('landing')} />;
+  if (!session?.user) return <Auth onBack={() => setView('landing')} />;
+
   return (
-    <div className="flex min-h-screen bg-[#f1f5f9] font-inter">
-      {/* Project Selector Modal - Show if no current project and not in Draft Mode? 
-          Actually user requested to go straight to Draft. 
-          But if they click "Back to Projects", we explicitly set currentProject to null.
-          So we should show selector if currentProject is null. */}
+    <div className="flex h-screen bg-[#F8FAFC] font-sans overflow-hidden">
       {!currentProject && (
-        <div className="fixed inset-0 z-[60] bg-[#f1f5f9]">
+        <div className="fixed inset-0 z-[60] bg-white">
           <ProjectSelector
             userId={session.user.id}
             onSelectProject={(id, name) => setCurrentProject({ id, name })}
@@ -431,187 +321,121 @@ const App: React.FC = () => {
         </div>
       )}
 
-      <SaveProjectModal
-        isOpen={showSaveModal}
-        onClose={() => setShowSaveModal(false)}
-        onSave={handleSaveDraftToProject}
-      />
-
-      {/* Sidebar Navigation */}
-      <aside className={`fixed inset-y-0 left-0 z-50 w-64 dark-glass text-white transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-        <div className="h-full flex flex-col p-6">
-          <div className="flex items-center gap-3 mb-10 px-2">
-            <div className="bg-blue-600 p-2 rounded-xl shadow-lg shadow-blue-500/20">
+      <aside className={`fixed inset-y-0 left-0 z-50 w-72 bg-white transform transition-transform duration-500 ease-in-out lg:translate-x-0 lg:static lg:inset-0 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+        <div className="h-full flex flex-col p-6 border-r border-slate-100">
+          <div className="flex items-center gap-3 mb-12 px-2">
+            <div className="bg-[#FF4500] p-2.5 rounded-xl shadow-lg shadow-orange-200/50">
               <Calculator className="h-6 w-6 text-white" />
             </div>
-            <span className="text-xl font-bold tracking-tight">SimuPrice</span>
+            <span className="text-xl font-bold tracking-tight text-slate-900">Simu<span className="text-[#FF4500]">Price</span></span>
           </div>
 
           <nav className="flex-1 space-y-2">
-            <button
-              onClick={() => setActiveTab('squad')}
-              className={`w-full nav-item ${activeTab === 'squad' ? 'nav-item-active' : 'nav-item-inactive text-slate-400 hover:text-white hover:bg-white/5'}`}
-            >
-              <Users size={20} /> Montagem de Squad
-            </button>
-            <button
-              onClick={() => setActiveTab('allocation')}
-              className={`w-full nav-item ${activeTab === 'allocation' ? 'nav-item-active' : 'nav-item-inactive text-slate-400 hover:text-white hover:bg-white/5'}`}
-            >
-              <Briefcase size={20} /> Alocação de Recursos
-            </button>
-            <button
-              onClick={() => setActiveTab('config')}
-              className={`w-full nav-item ${activeTab === 'config' ? 'nav-item-active' : 'nav-item-inactive text-slate-400 hover:text-white hover:bg-white/5'}`}
-            >
-              <Settings size={20} /> Configurações
-            </button>
-            {profile?.is_admin && (
+            {[
+              { id: 'dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+              { id: 'builder', icon: Users, label: 'Squad Builder' },
+              { id: 'simulator', icon: LineChart, label: 'Simulador' },
+              { id: 'management', icon: Settings, label: 'Gestão', adminOnly: true }
+            ].filter(item => !item.adminOnly || profile?.is_admin).map((item) => (
               <button
-                onClick={() => setActiveTab('users')}
-                className={`w-full nav-item ${activeTab === 'users' ? 'nav-item-active' : 'nav-item-inactive text-slate-400 hover:text-white hover:bg-white/5'}`}
+                key={item.id}
+                onClick={() => setActiveTab(item.id as any)}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group ${activeTab === item.id ? 'bg-orange-50 text-[#FF4500] font-semibold' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'}`}
               >
-                <UserCog size={20} /> Gestão de Usuários
+                <item.icon className={`h-5 w-5 transition-colors ${activeTab === item.id ? 'text-[#FF4500]' : 'text-slate-400 group-hover:text-slate-600'}`} />
+                <span className="text-sm">{item.label}</span>
+                {activeTab === item.id && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-[#FF4500]"></div>}
               </button>
-            )}
-            <button
-              onClick={() => setActiveTab('profile')}
-              className={`w-full nav-item ${activeTab === 'profile' ? 'nav-item-active' : 'nav-item-inactive text-slate-400 hover:text-white hover:bg-white/5'}`}
-            >
-              <UserCircle size={20} /> Meu Perfil
-            </button>
+            ))}
           </nav>
 
-          <footer className="pt-6 border-t border-white/10 space-y-1">
-            <div
+          <div className="mt-auto pt-6 border-t border-slate-100">
+            <button
               onClick={() => setActiveTab('profile')}
-              className="px-4 py-3 mb-4 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
+              className={`w-full flex items-center gap-3 p-3 rounded-xl transition-all ${activeTab === 'profile' ? 'bg-slate-100' : 'hover:bg-slate-50'}`}
             >
-              <p className="text-[10px] uppercase font-bold text-slate-500 tracking-widest mb-1">Usuário</p>
-              <p className="text-sm font-bold truncate">{profile?.full_name || session?.user?.email}</p>
-              {profile?.is_admin && <span className="text-[9px] bg-blue-500/20 text-blue-400 px-1.5 py-0.5 rounded font-bold uppercase mt-1 inline-block">Admin</span>}
-            </div>
-            <button onClick={handleBackToProjects} className="w-full nav-item nav-item-inactive text-slate-400 hover:text-white hover:bg-white/5 text-xs">
-              <ChevronLeft size={16} /> Meus Projetos
+              <div className="w-10 h-10 bg-slate-900 rounded-lg flex items-center justify-center text-white shrink-0 shadow-md">
+                <User size={20} />
+              </div>
+              <div className="flex-1 text-left overflow-hidden">
+                <p className="text-sm font-bold text-slate-900 truncate uppercase tracking-tight">{profile?.full_name?.split(' ')[0] || 'Usuário'}</p>
+                <p className="text-[10px] text-slate-400 font-medium truncate italic lowercase">{session?.user?.email}</p>
+              </div>
             </button>
-            <button onClick={handleLogout} className="w-full nav-item nav-item-inactive text-red-400 hover:text-red-300 hover:bg-red-500/5 text-xs">
-              <LogOut size={16} /> Sair
+            <button
+              onClick={handleLogout}
+              className="w-full mt-4 flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 transition-colors group"
+            >
+              <LogOut className="h-5 w-5 text-red-400 group-hover:text-red-500" />
+              <span className="text-sm font-semibold">Sair da conta</span>
             </button>
-          </footer>
+          </div>
         </div>
       </aside>
 
-      {/* Main Content Area */}
-      <div className="flex-1 flex flex-col h-screen overflow-hidden">
-
-        {/* Top Header */}
-        <header className="h-16 glass sticky top-0 z-40 px-6 flex items-center justify-between border-b border-slate-200">
+      <div className="flex-1 flex flex-col h-screen overflow-hidden bg-[#F8FAFC]">
+        <header className="h-20 bg-white/80 backdrop-blur-md sticky top-0 z-40 px-8 flex items-center justify-between border-b border-slate-100">
           <div className="flex items-center gap-4">
-            <button onClick={() => setIsSidebarOpen(!isSidebarOpen)} className="lg:hidden p-2 hover:bg-slate-100 rounded-lg">
-              {isSidebarOpen ? <X size={20} /> : <Menu size={20} />}
+            <button onClick={() => setIsSidebarOpen(!isSidebarOpen)} className="lg:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-xl">
+              <Menu size={24} />
             </button>
-            <div>
-              <h2 className="text-sm font-bold text-slate-800 tracking-tight">
-                {activeTab === 'users' ? 'Gestão de Acessos' :
-                  activeTab === 'profile' ? 'Configurações de Perfil' :
-                    currentProject?.name || 'Carregando...'}
-              </h2>
-              <div className="flex items-center gap-2">
-                {currentProject?.id === DRAFT_PROJECT_ID ? (
-                  <>
-                    <div className="h-1.5 w-1.5 rounded-full bg-amber-500"></div>
-                    <span className="text-[10px] text-slate-500 font-medium tracking-wide uppercase">Modo Rascunho</span>
-                  </>
-                ) : (
-                  <>
-                    <div className={`h-1.5 w-1.5 rounded-full ${saving ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500'}`}></div>
-                    <span className="text-[10px] text-slate-500 font-medium">{saving ? 'Sincronizando...' : 'Conectado'}</span>
-                  </>
-                )}
-              </div>
+            <div className="flex flex-col">
+              <h1 className="text-xl font-bold text-slate-900 tracking-tight leading-none mb-1">
+                {activeTab === 'dashboard' && 'Visão Geral'}
+                {activeTab === 'builder' && 'Estruturação de Squad'}
+                {activeTab === 'simulator' && 'Simulação de Lucratividade'}
+                {activeTab === 'profile' && 'Minha Conta'}
+                {activeTab === 'management' && 'Gestão de Credenciais'}
+              </h1>
+              <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-widest">{currentProject?.name}</p>
             </div>
           </div>
-
-          <div className="flex items-center gap-3">
-            {currentProject?.id === DRAFT_PROJECT_ID && (
-              <button
-                onClick={() => setShowSaveModal(true)}
-                className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-lg shadow-blue-200 active:scale-95"
-              >
-                <Save size={16} /> <span className="hidden sm:inline">Salvar Projeto</span>
-              </button>
-            )}
-
-            <button
-              onClick={handleExport}
-              className="flex items-center gap-2 bg-slate-900 border border-slate-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all hover:bg-black shadow-lg shadow-black/5 active:scale-95"
-            >
-              <FileText size={16} /> <span className="hidden sm:inline">Exportar Proposta</span>
+          <div className="flex items-center gap-4">
+            <div className="hidden sm:flex flex-col text-right mr-2">
+              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Margem Alvo</span>
+              <span className="text-xs font-bold text-slate-900">{config.targetMargin}%</span>
+            </div>
+            <div className="w-px h-8 bg-slate-100 mx-2"></div>
+            <button onClick={() => setShowSaveModal(true)} className="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-xl text-[11px] font-bold uppercase tracking-wider hover:bg-[#FF4500] transition-colors shadow-lg shadow-slate-900/10">
+              <Save size={14} /> Salvar Projeto
             </button>
           </div>
         </header>
 
-        {/* Scrollable Content */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-8 bg-slate-50/50">
-          <div className="max-w-7xl mx-auto h-full">
-            <div className="flex flex-col lg:flex-row gap-8 min-h-full">
-
-              {/* Main Column */}
-              <div className={`flex-1 transition-all duration-300 ${(activeTab === 'allocation' || activeTab === 'users' || activeTab === 'profile') ? 'w-full' : ''}`}>
-                <div className="animate-fade-in">
-                  {activeTab === 'squad' && (
-                    <SquadBuilder
-                      squad={squad}
-                      onUpdateSquad={handleUpdateSquad}
-                      monthlyHours={config.monthlyHours}
-                      availableRoles={definedRoles}
-                    />
-                  )}
-
-                  {activeTab === 'allocation' && (
-                    <AllocationSimulator
-                      defaultTaxRate={config.taxRate}
-                      items={allocationItems}
-                      onUpdateItems={handleUpdateAllocation}
-                      availableRoles={definedRoles}
-                    />
-                  )}
-
-                  {activeTab === 'config' && (
-                    <div className="space-y-8">
-                      <div className="premium-card p-6 bg-white/80">
-                        <h3 className="text-lg font-bold text-slate-800 mb-6 flex items-center gap-2">
-                          <Calculator size={20} className="text-blue-600" /> Parâmetros de Precificação
-                        </h3>
-                        <Configuration config={config} onUpdateConfig={handleUpdateConfig} />
-                      </div>
-
-                      <div className="premium-card p-6 bg-white/80">
-                        <h3 className="text-lg font-bold text-slate-800 mb-6 flex items-center gap-2">
-                          <LayoutDashboard size={20} className="text-blue-600" /> Cargos & Papéis
-                        </h3>
-                        <RoleManager roles={definedRoles} onUpdateRoles={handleUpdateRoles} />
-                      </div>
+        <main className="flex-1 overflow-y-auto p-8 custom-scrollbar">
+          <div className="max-w-7xl mx-auto animate-fluid-reveal">
+            {activeTab === 'dashboard' && (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                {[
+                  { label: 'Total Squads', val: squad.length > 0 ? '01' : '00', icon: Users, color: 'text-blue-500' },
+                  { label: 'Receita Est.', val: `R$ ${(summary.finalPrice / 1000).toFixed(1)}k`, icon: DollarSign, color: 'text-[#FF4500]' },
+                  { label: 'Lucro Líquido', val: `${summary.effectiveMargin.toFixed(1)}%`, icon: Plus, color: 'text-emerald-500' },
+                  { label: 'Horas/Mês', val: config.monthlyHours, icon: FileText, color: 'text-amber-500' },
+                ].map((stat) => (
+                  <div key={stat.label} className="modern-card p-6 bg-white flex items-center justify-between">
+                    <div className="space-y-1">
+                      <p className="text-label-modern">{stat.label}</p>
+                      <p className="text-2xl font-bold text-slate-900">{stat.val}</p>
                     </div>
-                  )}
-
-                  {activeTab === 'users' && profile?.is_admin && (
-                    <UserManagement />
-                  )}
-
-                  {activeTab === 'profile' && (
-                    <UserProfile
-                      userSession={session}
-                      userProfile={profile}
-                      onProfileUpdate={() => fetchProfile(session.user.id)}
-                    />
-                  )}
-                </div>
+                    <div className={`p-3 bg-slate-50 rounded-xl ${stat.color}`}>
+                      <stat.icon size={20} />
+                    </div>
+                  </div>
+                ))}
               </div>
+            )}
 
-              {/* Sidebar Summary (Only on Squad Tab) */}
-              {activeTab === 'squad' && (
-                <div className="lg:w-80 xl:w-96 animate-slide-in">
+            {activeTab === 'builder' && (
+              <div className="flex flex-col lg:flex-row gap-8">
+                <div className="flex-1">
+                  <SquadBuilder
+                    squad={squad}
+                    onUpdateSquad={handleUpdateSquad}
+                    monthlyHours={config.monthlyHours}
+                    availableRoles={definedRoles}
+                  />
+                </div>
+                <div className="lg:w-80 xl:w-96">
                   <div className="sticky top-4">
                     <FinancialSummaryPanel
                       summary={summary}
@@ -620,12 +444,48 @@ const App: React.FC = () => {
                     />
                   </div>
                 </div>
-              )}
+              </div>
+            )}
 
-            </div>
+            {activeTab === 'simulator' && (
+              <div className="space-y-8">
+                <div className="modern-card p-8">
+                  <h3 className="text-lg font-bold text-slate-900 uppercase tracking-tight mb-6">Parâmetros de Precificação</h3>
+                  <Configuration config={config} onUpdateConfig={handleUpdateConfig} />
+                </div>
+                <div className="modern-card p-8">
+                  <h3 className="text-lg font-bold text-slate-900 uppercase tracking-tight mb-6">Recursos & Alocação</h3>
+                  <AllocationSimulator
+                    defaultTaxRate={config.taxRate}
+                    items={allocationItems}
+                    onUpdateItems={handleUpdateAllocation}
+                    availableRoles={definedRoles}
+                  />
+                </div>
+                <div className="modern-card p-8">
+                  <h3 className="text-lg font-bold text-slate-900 uppercase tracking-tight mb-6">Cargos & Papéis</h3>
+                  <RoleManager roles={definedRoles} onUpdateRoles={handleUpdateRoles} />
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'management' && profile?.is_admin && <UserManagement />}
+            {activeTab === 'profile' && (
+              <UserProfile
+                userSession={session}
+                userProfile={profile}
+                onProfileUpdate={() => fetchProfile(session.user.id)}
+              />
+            )}
           </div>
         </main>
       </div>
+
+      <SaveProjectModal
+        isOpen={showSaveModal}
+        onClose={() => setShowSaveModal(false)}
+        onSave={handleSaveDraftToProject}
+      />
     </div>
   );
 };
